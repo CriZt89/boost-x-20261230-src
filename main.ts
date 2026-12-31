@@ -14,4 +14,10 @@ for (const url of list) {
 }
 if (new Set(list).size !== list.length) throw new Error("duplicate post url");
 const targets = Array.isArray(entry.targets) ? entry.targets : [];
-console.log(JSON.stringify({ competition: entry.competition, count: list.length, targets: targets.length, ready: list.length === 4, posts: list }));
+const playCodes = Array.isArray(entry.play_codes) ? entry.play_codes : [];
+const replies = Array.isArray(entry.replies) ? entry.replies : [];
+const postIds = list.map((url) => url.split("/").pop());
+const repliesMatch = JSON.stringify(postIds) === JSON.stringify(replies);
+const likesConfirmed = entry.likes_confirmed === true;
+const ready = list.length === 4 && targets.length === 4 && playCodes.length === 4 && repliesMatch && likesConfirmed;
+console.log(JSON.stringify({ competition: entry.competition, count: list.length, targets: targets.length, play_codes: playCodes.length, replies_match: repliesMatch, likes_confirmed: likesConfirmed, ready, posts: list }));
